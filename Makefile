@@ -5,13 +5,21 @@ LEIPZIG_FILES := $(RAW)/ell-gr_web_2015_1M/ell-gr_web_2015_1M-sentences.txt \
 	$(RAW)/ell_wikipedia_2021_1M/ell_wikipedia_2021_1M-sentences.txt
 LEIPZIG := https://downloads.wortschatz-leipzig.de/corpora
 
-.PHONY: build test stress bench model data
+EXTENSION := $(HOME)/.local/share/gnome-shell/extensions/greeklish@techthos.net
+
+.PHONY: build test stress bench model data extension
 
 build:
 	go build -o bin/greeklish ./cmd/greeklish
 
 test:
 	go test ./...
+
+# Installs the GNOME Shell extension together with its own greeklish binary.
+extension:
+	mkdir -p $(EXTENSION)
+	cp -r gnome-extension/. $(EXTENSION)
+	go build -o $(EXTENSION)/greeklish ./cmd/greeklish
 
 stress:
 	go test -v -run 'Stress|Speed' .

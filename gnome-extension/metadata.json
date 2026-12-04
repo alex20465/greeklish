@@ -1,0 +1,7 @@
+{
+    "uuid": "greeklish@techthos.net",
+    "name": "Greeklish",
+    "description": "Converts Greeklish typed into the overview search to Greek and copies it.",
+    "shell-version": ["50"],
+    "url": "https://github.com/alex20465/greeklish"
+}
